@@ -1,19 +1,17 @@
 import hashlib
 import os
-from itertools import zip_longest
+from urllib.parse import unquote_plus
 
-# Fields that come from files (in the order they appear in checksumFields)
 FILE_FIELDS = [
-    "FirstName",              # firstname.txt
-    "LastName",               # lastname.txt
-    "Email",                  # email.txt
-    "countryC",               # countryC.txt
-    "Title",                  # Title.txt
-    "cXCiscoCertStatus",      # cXCiscoCertStatus.txt
-    "ciscoCertificationGoal", # ciscoCertificationGoal.txt
+    "FirstName",
+    "LastName",
+    "Email",
+    "countryC",
+    "Title",
+    "cXCiscoCertStatus",
+    "ciscoCertificationGoal",
 ]
 
-# Maps field name -> filename
 FILE_MAP = {
     "FirstName": "firstname.txt",
     "LastName": "lastname.txt",
@@ -24,7 +22,6 @@ FILE_MAP = {
     "ciscoCertificationGoal": "ciscoCertificationGoal.txt",
 }
 
-# Fixed values (not from files)
 FIXED_VALUES = {
     "personCompany": "hackerone",
     "governmentAffiliation": "no",
@@ -32,7 +29,6 @@ FIXED_VALUES = {
     "lpId": "12601",
 }
 
-# Empty fields (always blank)
 EMPTY_FIELDS = [
     "Opt-In",
     "utmCampaignlastdatetime",
@@ -45,84 +41,96 @@ EMPTY_FIELDS = [
     "utmMedium",
 ]
 
-# The exact order used in the checksum (20 fields)
 CHECKSUM_ORDER = [
-    "FirstName",
-    "LastName",
-    "Email",
-    "countryC",
-    "personCompany",
-    "Title",
-    "cXCiscoCertStatus",
-    "ciscoCertificationGoal",
-    "governmentAffiliation",
-    "Opt-In",
-    "utmCampaignlastdatetime",
-    "utmCampaignlast",
-    "utmCampaignfirst",
-    "utmSourcefirst",
-    "utmMediumfirst",
-    "utmCampaign",
-    "utmSource",
-    "utmMedium",
-    "formid",
-    "lpId",
+    "FirstName", "LastName", "Email", "countryC", "personCompany",
+    "Title", "cXCiscoCertStatus", "ciscoCertificationGoal",
+    "governmentAffiliation", "Opt-In", "utmCampaignlastdatetime",
+    "utmCampaignlast", "utmCampaignfirst", "utmSourcefirst",
+    "utmMediumfirst", "utmCampaign", "utmSource", "utmMedium",
+    "formid", "lpId",
 ]
 
 
 def read_lines(filename):
-    """Read non-empty lines from a file, stripping whitespace."""
+    """Read all lines, preserving blank lines and stripping only the line ending."""
     if not os.path.exists(filename):
         raise FileNotFoundError(f"Missing file: {filename}")
     with open(filename, "r", encoding="utf-8") as f:
-        return [line.rstrip("\n") for line in f if line.strip() != ""]
+        # Only strip the newline, keep everything else (including blank lines)
+        return [line.rstrip("\n").rstrip("\r") for line in f]
+
+
+def maybe_decode(value, do_decode):
+    """URL-decode if requested; otherwise return as-is."""
+    if do_decode:
+        return unquote_plus(value)
+    return value
 
 
 def main():
-    # Read all files
+    # --- Configuration ---
+    # Set to True if your input files contain URL-encoded values
+    # (e.g. "mildrededwards67%40gmail.com" or "web+security").
+    # Set to False if your files contain already-decoded values.
+    DECODE_URL = True
+
+    # If True, strips leading/trailing whitespace from each value.
+    # Leave False if your values legitimately contain spaces at the edges.
+    STRIP_WHITESPACE = False
+
+    # --- Read files ---
     file_values = {}
     for field in FILE_FIELDS:
         filename = FILE_MAP[field]
         file_values[field] = read_lines(filename)
-        print(f"{filename}: {len(file_values[field])} values")
+        print(f"{filename}: {len(file_values[field])} lines")
 
-    # Check all files have the same number of lines
+    # --- Check equal line counts ---
     lengths = {f: len(v) for f, v in file_values.items()}
     if len(set(lengths.values())) != 1:
-        print("\nERROR: Files do not have the same number of lines:")
+        print("\nERROR: Files have different line counts:")
         for f, n in lengths.items():
-            print(f"  {FILE_MAP[f]}: {n} lines")
+            print(f"  {FILE_MAP[f]}: {n}")
         return
 
     count = next(iter(lengths.values()))
-    print(f"\nPairing {count} combinations (line 1 from each file, line 2, ...)\n")
+    print(f"\nPairing {count} combinations\n")
 
-    output_lines = []
+    output_checksums = []
+    output_rows = []
 
     for i in range(count):
-        # Build the field->value map for this row
         row = {}
         for field in FILE_FIELDS:
-            row[field] = file_values[field][i]
+            val = file_values[field][i]
+            val = maybe_decode(val, DECODE_URL)
+            if STRIP_WHITESPACE:
+                val = val.strip()
+            row[field] = val
+
         row.update(FIXED_VALUES)
         for field in EMPTY_FIELDS:
             row[field] = ""
 
-        # Build the concatenated string in checksum order
         concatenated = "|".join(row[f] for f in CHECKSUM_ORDER)
         checksum = hashlib.sha256(concatenated.encode("utf-8")).hexdigest()
 
-        output_lines.append(checksum)
+        output_checksums.append(checksum)
+        output_rows.append(concatenated)
+
         print(f"[{i+1}] {checksum}")
         print(f"     {concatenated}")
 
-    # Write checksums to file
-    out_file = "checksums.txt"
-    with open(out_file, "w", encoding="utf-8") as f:
-        for c in output_lines:
+    with open("checksums.txt", "w", encoding="utf-8") as f:
+        for c in output_checksums:
             f.write(c + "\n")
 
-    print(f"\nWrote {len(output_lines)} checksums to {out_file}")
+    with open("concatenated.txt", "w", encoding="utf-8") as f:
+        for r in output_rows:
+            f.write(r + "\n")
+
+    print(f"\nWrote {len(output_checksums)} checksums to checksums.txt")
+    print(f"Wrote {len(output_rows)} concatenated strings to concatenated.txt")
 
 
 if __name__ == "__main__":
