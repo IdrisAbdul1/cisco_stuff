@@ -1,0 +1,200 @@
+Penetration Tester
+SOC Analyst
+Security Engineer
+Information Security Analyst
+Bug Bounty Hunter
+Red Team Operator
+Blue Team Analyst
+Application Security Engineer
+Cloud Security Engineer
+Cybersecurity Consultant
+Incident Responder
+Threat Intelligence Analyst
+Vulnerability Researcher
+Network Security Engineer
+Malware Analyst
+Digital Forensics Investigator
+Security Architect
+GRC Analyst
+CISO
+Identity and Access Management Engineer
+DevSecOps Engineer
+Exploit Developer
+Reverse Engineer
+Security Auditor
+Ethical Hacker
+Cryptographer
+Endpoint Security Engineer
+SIEM Engineer
+Purple Team Lead
+Web Application Penetration Tester
+Security Operations Manager
+Detection Engineer
+Mobile Security Engineer
+IoT Security Engineer
+Product Security Engineer
+Threat Hunter
+Security Compliance Analyst
+IT Security Specialist
+Data Privacy Officer
+Network Security Administrator
+Penetration Tester
+SOC Analyst
+Cloud Security Architect
+AppSec Engineer
+Incident Response Lead
+Vulnerability Management Analyst
+Security Awareness Trainer
+Cyber Risk Analyst
+Forensic Computer Analyst
+Red Team Lead
+Blue Team Engineer
+SOC Analyst
+Penetration Tester
+Security Engineer
+InfoSec Manager
+Application Security Analyst
+Bug Bounty Hunter
+Threat Intelligence Specialist
+Malware Reverse Engineer
+Network Defense Analyst
+Security Researcher
+Cloud Security Specialist
+GRC Specialist
+IAM Analyst
+DevSecOps Architect
+Zero Trust Architect
+Database Security Administrator
+Wireless Security Engineer
+OT Security Engineer
+Automotive Security Engineer
+Blockchain Security Auditor
+Smart Contract Auditor
+Security Automation Engineer
+SOAR Engineer
+Firewall Administrator
+DLP Analyst
+PKI Engineer
+Hardware Security Engineer
+Firmware Security Researcher
+Social Engineering Specialist
+Phishing Analyst
+Brand Protection Analyst
+Cyber Threat Analyst
+Security Testing Engineer
+Code Review Specialist
+Security Infrastructure Engineer
+Container Security Engineer
+Kubernetes Security Engineer
+SOC Tier 1 Analyst
+SOC Tier 2 Analyst
+SOC Tier 3 Analyst
+Incident Handler
+Security Engineer
+Penetration Tester
+Threat Hunter
+AppSec Engineer
+Cloud Security Engineer
+GRC Analyst
+Red Team Operator
+Blue Team Analyst
+Cybersecurity Analyst
+Information Security Officer
+Security Operations Engineer
+Vulnerability Analyst
+Digital Forensics Analyst
+Malware Analyst
+Network Security Specialist
+Ethical Hacker
+Security Consultant
+IAM Specialist
+DevSecOps Engineer
+Product Security Architect
+Security Auditor
+Threat Researcher
+Exploit Analyst
+Reverse Engineer
+Security Architect
+SIEM Administrator
+Incident Responder
+SOC Lead
+Penetration Tester
+Security Engineer
+Bug Bounty Hunter
+Application Security Engineer
+Cloud Security Consultant
+InfoSec Analyst
+Red Teamer
+Blue Team Defender
+Cybersecurity Specialist
+Risk and Compliance Manager
+Security Compliance Officer
+Data Security Analyst
+Privacy Engineer
+Endpoint Security Specialist
+Email Security Engineer
+API Security Engineer
+Web Security Researcher
+Mobile Penetration Tester
+Network Penetration Tester
+Infrastructure Security Engineer
+Platform Security Engineer
+Corporate Security Engineer
+Enterprise Security Architect
+Security Controls Assessor
+Third-Party Risk Analyst
+Vendor Risk Management Analyst
+Cyber Insurance Underwriter
+Cybersecurity Instructor
+Security Sales Engineer
+Pre-Sales Security Engineer
+Security Solutions Architect
+Threat Modeling Specialist
+Supply Chain Security Analyst
+Software Security Engineer
+System Security Engineer
+Linux Security Administrator
+Windows Security Engineer
+Active Directory Security Specialist
+Detection and Response Engineer
+DFIR Consultant
+CSIRT Analyst
+CERT Analyst
+Security Operations Specialist
+Cyber Defense Analyst
+Information Assurance Analyst
+IT Auditor
+Penetration Tester
+SOC Analyst
+Security Engineer
+AppSec Engineer
+Cloud Security Engineer
+Threat Intelligence Analyst
+Incident Responder
+Vulnerability Researcher
+Malware Analyst
+GRC Analyst
+IAM Engineer
+DevSecOps Engineer
+Red Team Operator
+Blue Team Analyst
+Security Architect
+Ethical Hacker
+Cybersecurity Consultant
+Digital Forensics Specialist
+Network Security Engineer
+Reverse Engineer
+Exploit Developer
+Security Researcher
+Threat Hunter
+Purple Team Engineer
+API Security Researcher
+Smart Contract Security Researcher
+Container Security Specialist
+Zero Trust Engineer
+Vulnerability Management Lead
+Security Awareness Manager
+Cyber Risk Manager
+Information Security Manager
+Cloud Security Lead
+AppSec Lead
